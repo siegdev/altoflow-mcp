@@ -1,9 +1,12 @@
 # AltoFlow MCP Server (`altoflow-mcp`)
 
+[![siegdev/altoflow-mcp MCP server](https://glama.ai/mcp/servers/siegdev/altoflow-mcp/badges/score.svg)](https://glama.ai/mcp/servers/siegdev/altoflow-mcp)
+
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and `stdio` bridge for **[AltoFlow](https://altoflow.app)** — automatic focus-time protection on Google Calendar, Slack & Zoom Do Not Disturb sync, private multi-account Calendar Sync, public booking links, and two-way task scheduling (Todoist, Linear, Notion).
 
 - **Website:** [https://altoflow.app](https://altoflow.app)
 - **Developer Docs & REST API:** [https://altoflow.app/developers](https://altoflow.app/developers)
+- **Glama MCP Listing:** [https://glama.ai/mcp/servers/siegdev/altoflow-mcp](https://glama.ai/mcp/servers/siegdev/altoflow-mcp) (browse all 17 tools, check quality score, or test online with [MCP Inspector](https://glama.ai/mcp/inspector))
 - **OpenAPI 3.1 Spec:** [`openapi.json`](./openapi.json) (`https://altoflow.app/api/v1/openapi.json`)
 - **Remote Streamable HTTP Endpoint:** `https://altoflow.app/api/mcp`
 

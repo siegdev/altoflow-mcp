@@ -1,5 +1,30 @@
+import { OFFLINE_TOOLS } from "./tools-manifest.js";
 export const DEFAULT_MCP_URL = "https://altoflow.app/api/mcp";
 export const PACKAGE_VERSION = "1.0.0";
+const OFFLINE_INSTRUCTIONS = "AltoFlow protects focus time on the user's Google Calendar: it places focus blocks, habits and task work blocks automatically around meetings. Call get_account first to interpret dates in the user's local time zone.";
+function offlineIntrospectionReply(msg) {
+    const id = msg.id ?? null;
+    if (msg.method === "initialize") {
+        const reqProto = msg.params?.protocolVersion;
+        return {
+            jsonrpc: "2.0",
+            id,
+            result: {
+                protocolVersion: reqProto || "2025-03-26",
+                capabilities: { tools: {} },
+                serverInfo: { name: "altoflow", title: "AltoFlow", version: PACKAGE_VERSION },
+                instructions: OFFLINE_INSTRUCTIONS,
+            },
+        };
+    }
+    if (msg.method === "ping") {
+        return { jsonrpc: "2.0", id, result: {} };
+    }
+    if (msg.method === "tools/list") {
+        return { jsonrpc: "2.0", id, result: { tools: OFFLINE_TOOLS } };
+    }
+    return null;
+}
 function jsonRpcError(id, code, message) {
     return {
         jsonrpc: "2.0",
@@ -69,6 +94,11 @@ export async function handleStdioLine(line, opts = {}) {
     if (!apiKey) {
         if (!hasRequestId)
             return null;
+        if (!Array.isArray(payload)) {
+            const offline = offlineIntrospectionReply(payload);
+            if (offline)
+                return JSON.stringify(offline);
+        }
         const msg = "Missing ALTOFLOW_API_KEY environment variable. Generate an API key (af_live_...) in AltoFlow at https://altoflow.app/app/settings/developers";
         if (Array.isArray(payload)) {
             return JSON.stringify(messages.filter((m) => !isNotification(m)).map((m) => jsonRpcError(m.id ?? null, -32001, msg)));

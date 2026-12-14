@@ -43,13 +43,25 @@ describe("altoflow-mcp stdio bridge", () => {
     expect(out).toBeNull();
   });
 
-  it("returns a helpful JSON-RPC error when ALTOFLOW_API_KEY is missing", async () => {
-    const out = await handleStdioLine(
+  it("supports offline initialize and tools/list introspection when ALTOFLOW_API_KEY is unset, and requires key on tools/call", async () => {
+    const initOut = await handleStdioLine(
+      JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } }),
+      { apiKey: "" },
+    );
+    expect(JSON.parse(initOut!).result.serverInfo.name).toBe("altoflow");
+
+    const listOut = await handleStdioLine(
       JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
       { apiKey: "" },
     );
-    const parsed = JSON.parse(out!);
-    expect(parsed.id).toBe(2);
+    expect(JSON.parse(listOut!).result.tools).toHaveLength(17);
+
+    const callOut = await handleStdioLine(
+      JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_account", arguments: {} } }),
+      { apiKey: "" },
+    );
+    const parsed = JSON.parse(callOut!);
+    expect(parsed.id).toBe(3);
     expect(parsed.error.code).toBe(-32001);
     expect(parsed.error.message).toContain("ALTOFLOW_API_KEY");
   });
