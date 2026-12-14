@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.siegdev/altoflow-mcp",
+  "description": "Protect Google Calendar focus time, schedule tasks (Todoist, Linear, Notion), habits, and booking links.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/siegdev/altoflow-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://altoflow.app/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <af_live_... API key from https://altoflow.app/app/settings/developers>",
+          "is_required": true,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}

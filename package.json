@@ -1,0 +1,56 @@
+{
+  "name": "altoflow-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server and stdio bridge for AltoFlow — Google Calendar focus time defense, habits, booking links, and two-way task scheduling (Todoist, Linear, Notion).",
+  "license": "MIT",
+  "author": "AltoFlow <hello@altoflow.app> (https://altoflow.app)",
+  "homepage": "https://altoflow.app/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siegdev/altoflow-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/siegdev/altoflow-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "altoflow-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/bridge.js",
+  "types": "./dist/bridge.d.ts",
+  "files": [
+    "dist",
+    "openapi.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "altoflow",
+    "google-calendar",
+    "calendar",
+    "focus-time",
+    "time-blocking",
+    "slack",
+    "zoom",
+    "todoist",
+    "linear",
+    "notion",
+    "claude",
+    "cursor"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.4"
+  }
+}

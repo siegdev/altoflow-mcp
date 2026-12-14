@@ -1,0 +1,19 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - altoflowApiKey
+    properties:
+      altoflowApiKey:
+        type: string
+        description: "AltoFlow API key (starts with af_live_). Generate one in AltoFlow → Settings → Developers."
+  commandFunction:
+    |-
+    (config) => ({
+      command: "node",
+      args: ["dist/cli.js"],
+      env: {
+        ALTOFLOW_API_KEY: config.altoflowApiKey
+      }
+    })
