@@ -25,7 +25,7 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server 
 
 ### Option A — Remote Streamable HTTP (Recommended, Zero Install)
 
-For MCP clients that natively support Streamable HTTP (`Claude Code`, `Cursor`, `VS Code / GitHub Copilot`, `Windsurf`):
+For MCP clients that natively support Streamable HTTP (`Claude Code`, `Cursor`, `OpenCode`, `VS Code / GitHub Copilot`, `Windsurf`):
 
 #### Claude Code CLI
 ```bash
@@ -42,6 +42,23 @@ claude mcp add --transport http altoflow https://altoflow.app/api/mcp \
       "url": "https://altoflow.app/api/mcp",
       "headers": {
         "Authorization": "Bearer af_live_YOUR_KEY_HERE"
+      }
+    }
+  }
+}
+```
+
+#### OpenCode (`opencode.json`)
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "altoflow": {
+      "type": "remote",
+      "url": "https://altoflow.app/api/mcp",
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:ALTOFLOW_API_KEY}"
       }
     }
   }
